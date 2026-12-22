@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill Tracker</title>
+<meta name="claude:search" content="A study checklist for computer science, AI engineering and full-stack development. Subjects open into topics and subtopics that you tick off, with completion percentages for each group, deadlines per subject and a daily study count.">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#17202b;--mute:#647083;--line:#dfe3ea;--accent:#2457d6;--bad:#c0362c}
+@media (prefers-color-scheme:dark){:root{--bg:#11151b;--card:#1a2029;--ink:#e8ecf2;--mute:#98a3b3;--line:#2b3340;--accent:#7ea2ff;--bad:#ff8a80}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:24px 16px}
+button,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+button{cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>h1{margin:0;font-size:1.5rem}#today,.meta{color:var(--mute);font-size:.85rem}#msg{color:var(--bad)}nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}nav button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}</style>
+<h1>Skill Tracker</h1>
+<p id="today">Loading…</p>
+<p id="msg" role="status"></p>
+<nav id="tabs"></nav>
+<div class="line">
+  <button type="button" id="exportData">Export progress</button>
+  <button type="button" id="importButton">Import progress</button>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <span class="meta">Saved in this browser on this device.</span>
+</div>
+<style>.subj{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}summary .meta{font-weight:400;margin-left:6px}progress{width:100%;height:8px;accent-color:var(--accent)}.topic{margin:8px 0 0 6px}.topic summary{font-weight:500}label{display:flex;gap:8px;align-items:flex-start;padding:4px 0 4px 18px}label input{margin-top:5px;accent-color:var(--accent)}.line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.line input[type=text]{flex:1;min-width:160px}.late{color:var(--bad);font-weight:600}</style>
+<div id="list"></div>
+</main>
+<script type="text/plain" id="syllabus">
+# CSE
+## Programming and OOP|2027-01-31
+Language basics: Structure of a program; Compilation and interpretation; Variables and constants; Primitive data types; Type conversion; Arithmetic operators; Relational and logical operators; Bitwise operators; Operator precedence; Input and output
+Control flow: if and else; switch; for loop; while loop; do while loop; break and continue; Nested loops and patterns
+Functions: Declaration and definition; Parameters and return values; Pass by value and reference; Scope and lifetime; Storage classes; Recursion base and recursive case; Tail recursion; Function overloading
+Arrays and strings: 1D arrays; 2D and multidimensional arrays; String representation; String library functions; String manipulation
+Pointers and memory: Pointer basics; Pointer arithmetic; Pointers and arrays; Function pointers; References; Stack and heap; Dynamic allocation and freeing; Memory leaks; Dangling pointers
+User-defined types and files: Structures; Unions; Enumerations; Text files; Binary files; Command line arguments; Preprocessor and macros
+Classes and objects: Fields and methods; Constructors; Destructors and garbage collection; this reference; Access modifiers; Static members; Copying objects
+OOP principles: Encapsulation; Single inheritance; Multilevel and multiple inheritance; Method overriding; Compile-time polymorphism; Runtime polymorphism; Abstract classes; Interfaces; Composition and aggregation
+Advanced language features: Exception handling; Custom exceptions; Generics and templates; Collections and STL; Iterators; Lambdas; Multithreading basics
+## Data Structures and Algorithms|2027-03-31
+Analysis: Time complexity; Space complexity; Big O; Big Omega; Big Theta; Best, average and worst case; Recurrence relations; Master theorem; Amortized analysis
+Arrays and hashing: Array operations; Prefix sums; Kadane's algorithm; Matrix traversal; Hash functions; Chaining; Open addressing; Rehashing
+Linked lists: Singly linked list; Doubly linked list; Circular linked list; Reversal; Cycle detection; Merging lists
+Stacks and queues: Stack operations; Infix, prefix and postfix; Monotonic stack; Queue; Circular queue; Deque; Priority queue
+Trees: Terminology; Inorder, preorder and postorder; Level order traversal; Tree construction; Lowest common ancestor; BST search and insert; BST deletion; AVL rotations; Red-black trees; B-trees; B+ trees
+Advanced structures: Binary heap; Heapify; Trie; Segment tree; Lazy propagation; Fenwick tree; Disjoint set union; Sparse table
+Graphs: Adjacency matrix and list; BFS; DFS; Connected components; Cycle detection in graphs; Bipartite check; Topological sort; Dijkstra; Bellman-Ford; Floyd-Warshall; Prim; Kruskal; Strongly connected components; Bridges and articulation points; Network flow
+Searching: Linear search; Binary search; Lower and upper bound; Binary search on answer; Ternary search
+Sorting: Bubble sort; Selection sort; Insertion sort; Shell sort; Merge sort; Quick sort; Heap sort; Counting sort; Radix sort; Bucket sort; Stability and in-place sorting
+Design techniques: Brute force; Two pointers; Sliding window; Divide and conquer; Greedy method; Activity selection; Huffman coding; Fractional knapsack; Backtracking; N-Queens; Subsets and permutations; Branch and bound; Bit manipulation
+Dynamic programming: Memoization; Tabulation; 1D DP; Grid DP; 0/1 knapsack; Unbounded knapsack; Longest common subsequence; Longest increasing subsequence; Edit distance; Matrix chain multiplication; DP on trees; Bitmask DP
+Strings and theory: KMP; Rabin-Karp; Z algorithm; P and NP; NP-complete problems; Approximation algorithms
+## Database Management Systems|2027-02-28
+Introduction: File system vs DBMS; Three-schema architecture; Data independence; Database users; DBMS components
+ER modelling: Entities and attributes; Attribute types; Relationships; Cardinality and participation; Weak entities; Specialization and generalization; Aggregation; ER to relational mapping
+Relational model: Domains, tuples and relations; Super, candidate and primary keys; Foreign keys; Integrity constraints
+Relational algebra and calculus: Selection; Projection; Union and difference; Cartesian product; Join operations; Division; Tuple calculus; Domain calculus
+SQL: DDL; DML; DCL; TCL; WHERE and ORDER BY; Aggregate functions; GROUP BY and HAVING; Inner join; Outer joins; Self join; Nested subqueries; Correlated subqueries; Set operators; Views; Indexes; Window functions; Stored procedures; Cursors; Triggers
+Normalization: Anomalies; Functional dependencies; Armstrong's axioms; Attribute closure; Canonical cover; 1NF; 2NF; 3NF; BCNF; Multivalued dependency and 4NF; Join dependency and 5NF; Lossless decomposition; Dependency preservation
+Transactions: ACID properties; Transaction states; Schedules; Conflict serializability; View serializability; Recoverability; Isolation levels
+Concurrency control: Lock types; Two-phase locking; Timestamp ordering; Validation protocol; Multiple granularity; MVCC; Deadlock handling in databases
+Recovery: Failure types; Log-based recovery; Deferred and immediate update; Checkpoints; Shadow paging; ARIES
+Storage and indexing: File organization; RAID; Primary and secondary indexes; Dense and sparse indexes; B+ tree indexing; Hash indexing; Query processing; Query optimization
+NoSQL and distributed: Document stores; Key-value stores; Column-family stores; Graph databases; CAP theorem; BASE; Replication; Sharding
+## Operating Systems|2027-03-15
+Introduction: OS functions; Types of operating systems; Kernel types; System calls; User and kernel mode; Interrupts; Boot process
+Processes: Process concept; Process states; Process control block; Context switching; Process creation and termination; Zombie and orphan processes; Shared memory; Message passing; Pipes; Sockets
+Threads: User and kernel threads; Multithreading models; Thread libraries; Thread pools
+CPU scheduling: Scheduling criteria; FCFS; SJF and SRTF; Priority scheduling; Round robin; Multilevel queue; Multilevel feedback queue; Multiprocessor scheduling; Real-time scheduling
+Synchronization: Race condition; Critical section problem; Peterson's solution; Test-and-set and compare-and-swap; Mutex locks; Semaphores; Monitors; Producer-consumer; Readers-writers; Dining philosophers
+Deadlocks: Necessary conditions; Resource allocation graph; Prevention; Avoidance; Banker's algorithm; Detection; Recovery from deadlock
+Main memory: Address binding; Logical and physical addresses; Contiguous allocation; Fragmentation; Paging; TLB; Multilevel and inverted page tables; Segmentation
+Virtual memory: Demand paging; Page faults; FIFO replacement; Optimal replacement; LRU replacement; Clock algorithm; Belady's anomaly; Frame allocation; Thrashing; Working set model
+File systems: File concept and attributes; Access methods; Directory structures; File allocation methods; Free space management; Inodes; Journaling
+Storage and I/O: Disk structure; FCFS disk scheduling; SSTF; SCAN and C-SCAN; LOOK and C-LOOK; Buffering and spooling; DMA in the OS
+Security and virtualization: Protection domains; Access control; Authentication; Common threats; Virtual machines; Containers; Linux commands; Shell scripting
+## Computer Networks|2027-03-31
+Fundamentals: Network types; Topologies; Transmission modes; Switching techniques; Delay, bandwidth and throughput; OSI model; TCP/IP model; Encapsulation
+Physical layer: Signals; Guided media; Unguided media; Line coding; Modulation; Multiplexing
+Data link layer: Framing; Parity and checksum; CRC; Hamming code; Stop-and-wait; Go-Back-N; Selective repeat; HDLC and PPP
+Medium access and LANs: ALOHA; CSMA/CD; CSMA/CA; Ethernet; MAC addressing; Switches and bridges; VLAN; Spanning tree protocol; Wi-Fi; Bluetooth
+Network layer: IPv4 header; Classful addressing; Subnetting; CIDR and supernetting; Fragmentation of packets; IPv6; ARP; RARP and DHCP; ICMP; NAT
+Routing: Static and dynamic routing; Distance vector; Link state; RIP; OSPF; BGP; Multicast routing
+Transport layer: Ports and sockets; UDP; TCP header; Three-way handshake; Connection termination; Sliding window in TCP; Flow control; Slow start and congestion avoidance; Fast retransmit and recovery; QoS
+Application layer: DNS; HTTP methods and versions; HTTPS; FTP; SMTP; POP3 and IMAP; Telnet and SSH; SNMP; CDN
+Security: Symmetric encryption; Asymmetric encryption; Hashing; Digital signatures; Certificates and PKI; TLS handshake; Firewalls; VPN; Common network attacks and defences
+## Computer Organization and Digital Logic|2027-04-15
+Number systems: Binary, octal and hexadecimal; Base conversion; 1's and 2's complement; Fixed point; IEEE 754 floating point; BCD, Gray and ASCII codes
+Boolean logic: Logic gates; Universal gates; Boolean laws; SOP and POS; K-maps; Don't care conditions; Quine-McCluskey
+Combinational circuits: Half and full adder; Subtractor; Carry look-ahead adder; Multiplexer; Demultiplexer; Encoder; Decoder; Comparator
+Sequential circuits: Latches; SR flip-flop; JK flip-flop; D and T flip-flops; Registers; Shift registers; Counters; State diagrams
+Processor: Von Neumann and Harvard; Instruction cycle; Instruction formats; Addressing modes; RISC and CISC; Register transfer language; Hardwired control; Microprogrammed control
+Arithmetic: Signed addition and subtraction; Booth's multiplication; Restoring division; Non-restoring division; Floating point arithmetic
+Pipelining and parallelism: Pipeline stages; Structural hazards; Data hazards; Control hazards; Branch prediction; Flynn's classification; Multicore processors
+Memory and I/O: Memory hierarchy; RAM and ROM; Cache mapping; Cache replacement and write policies; Associative memory; Virtual memory hardware; Programmed I/O; Interrupt-driven I/O; DMA; Buses and arbitration
+## Mathematics for Computing|2027-04-30
+Logic: Propositions and connectives; Truth tables; Equivalences; Normal forms; Predicates and quantifiers; Rules of inference; Proof methods; Mathematical induction
+Sets, relations and functions: Set operations; Relation properties; Equivalence relations; Partial orders and lattices; Function types; Pigeonhole principle
+Combinatorics: Counting rules; Permutations; Combinations; Binomial theorem; Inclusion-exclusion; Generating functions; Solving recurrences
+Algebra and graphs: Groups and monoids; Graph terminology; Isomorphism; Euler graphs; Hamiltonian graphs; Planar graphs; Graph colouring; Trees and spanning trees
+Probability: Conditional probability; Random variables; Expectation and variance; Common distributions
+Automata: Alphabets and languages; DFA; NFA; Epsilon NFA; NFA to DFA; DFA minimization; Mealy and Moore machines
+Regular and context-free: Regular expressions; Arden's theorem; Pumping lemma for regular languages; Closure properties; Context-free grammars; Derivations and ambiguity; Chomsky normal form; Greibach normal form; Pushdown automata; Pumping lemma for CFLs
+Computability: Turing machines; Turing machine variants; Chomsky hierarchy; Decidability; Halting problem; Reducibility; Post correspondence problem
+## Compiler Design and Software Engineering|2027-05-15
+Lexical analysis: Compiler phases; Tokens, patterns and lexemes; Input buffering; Regular expressions to DFA; Lex tool
+Parsing: Left recursion and left factoring; FIRST and FOLLOW; Recursive descent; LL(1); Shift-reduce parsing; Operator precedence parsing; LR(0); SLR(1); CLR(1); LALR(1); Yacc tool
+Semantics and code: Syntax-directed definitions; S and L attributed grammars; Type checking; Symbol tables; Runtime environments; Three-address code; Basic blocks and flow graphs; Loop optimization; Peephole optimization; Register allocation; Code generation
+Process models: SDLC; Waterfall; Incremental; Spiral; V-model; Agile; Scrum; Kanban; DevOps culture
+Requirements and design: Functional and non-functional requirements; SRS; Use case diagrams; Class diagrams; Sequence diagrams; Activity diagrams; Data flow diagrams; Cohesion and coupling; SOLID principles; Creational patterns; Structural patterns; Behavioural patterns; MVC
+Quality and management: Black box testing; White box testing; Unit and integration testing; System and acceptance testing; Regression testing; Cost estimation and COCOMO; Project scheduling; Risk management; Software maintenance; Configuration management
+# AI Engineer
+## Python for Data|2027-01-15
+Core Python: Variables and types; Strings; Lists; Tuples; Sets; Dictionaries; Conditionals and loops; Functions; args and kwargs; Lambda, map and filter; Comprehensions; Modules and packages
+Intermediate Python: Classes; Dunder methods; Iterators; Generators; Decorators; Context managers; Exceptions; File handling; JSON and CSV; Type hints; asyncio; Logging; Virtual environments; pytest
+NumPy: Array creation; Indexing and slicing; Shapes and reshaping; Broadcasting; Vectorized operations; Aggregations; Linear algebra functions; Random numbers
+pandas: Series and DataFrame; Reading data; Selection with loc and iloc; Filtering; Missing values; Duplicates; groupby; Merge and join; Pivot tables; Apply functions; Date and time data
+Visualization and EDA: Matplotlib basics; Line and bar plots; Histograms and box plots; Scatter plots; Seaborn; Correlation heatmaps; Outlier detection; Summary statistics
+## Math for Machine Learning|2027-02-15
+Linear algebra: Scalars, vectors and tensors; Dot product; Norms; Matrix multiplication; Transpose and inverse; Determinant; Rank; Systems of equations; Vector spaces; Orthogonality; Eigenvalues and eigenvectors; SVD
+Calculus and optimization: Limits; Derivatives; Partial derivatives; Gradient; Chain rule; Jacobian and Hessian; Convexity; Gradient descent; Stochastic gradient descent; Lagrange multipliers
+Probability: Probability rules; Conditional probability; Bayes theorem; Random variables; Expectation, variance and covariance; Bernoulli and binomial; Normal distribution; Poisson distribution
+Statistics and information: Sampling; Central limit theorem; Maximum likelihood; MAP estimation; Confidence intervals; Hypothesis testing; p-values; A/B testing; Entropy; Cross-entropy; KL divergence
+## Machine Learning|2027-03-10
+Foundations: Types of learning; ML workflow; Train, validation and test splits; Data leakage; Overfitting and underfitting; Bias and variance
+Preprocessing: Imputation; Scaling and normalization; Categorical encoding; Feature engineering; Feature selection; Handling imbalanced data; scikit-learn pipelines
+Regression: Simple linear regression; Multiple linear regression; Polynomial regression; Ridge; Lasso; Elastic net; MAE, MSE and RMSE; R squared
+Classification: Logistic regression; KNN; Naive Bayes; SVM; Kernel trick; Decision trees; Gini and information gain; Pruning
+Ensembles: Bagging; Random forests; AdaBoost; Gradient boosting; XGBoost; LightGBM; CatBoost; Stacking
+Unsupervised: K-means; Elbow and silhouette; Hierarchical clustering; DBSCAN; Gaussian mixtures; PCA; t-SNE and UMAP; Anomaly detection; Association rules
+Evaluation and tuning: Confusion matrix; Accuracy; Precision and recall; F1 score; ROC and AUC; Precision-recall curve; Cross-validation; Grid search; Random search; Bayesian optimization; Model explainability with SHAP
+Other areas: Recommender systems; Time series basics; ARIMA; Markov decision processes; Q-learning; Policy gradients
+## Deep Learning|2027-04-10
+Neural network basics: Perceptron; Multilayer perceptron; Forward propagation; Sigmoid and tanh; ReLU variants; Softmax; Loss functions; Backpropagation; Computational graphs
+Training: Batch, mini-batch and stochastic; Momentum; RMSProp; Adam and AdamW; Learning rate scheduling; Weight initialization; Vanishing and exploding gradients; Gradient clipping; Dropout; Batch normalization; Layer normalization; Early stopping; Data augmentation
+CNNs: Convolution; Padding and stride; Pooling; LeNet and AlexNet; VGG; Inception; ResNet; EfficientNet
+Sequence models: RNN; Backpropagation through time; LSTM; GRU; Bidirectional RNN; Encoder-decoder
+Transformers: Attention; Self-attention; Multi-head attention; Positional encoding; Encoder block; Decoder block; Masking; Vision transformers
+Generative models: Autoencoders; Variational autoencoders; GANs; Diffusion models
+PyTorch: Tensors; Autograd; nn.Module; Dataset and DataLoader; Training loop; Saving and loading models; GPU usage; Mixed precision; Transfer learning
+## NLP and Computer Vision|2027-04-30
+Text processing: Cleaning text; Tokenization; Stemming and lemmatization; Stop words; Bag of words; TF-IDF; N-grams
+Representations and tasks: Word2Vec; GloVe; FastText; Contextual embeddings; BERT; Text classification; Sentiment analysis; Named entity recognition; POS tagging; Machine translation; Summarization; Question answering; BLEU and ROUGE; Hugging Face Transformers
+Image processing: Pixels and colour spaces; OpenCV basics; Filtering; Thresholding; Edge detection; Morphological operations; Contours; Feature descriptors
+Vision tasks: Image classification; Object detection; IoU and mAP; R-CNN family; YOLO; Semantic segmentation; Instance segmentation; Pose estimation; OCR; Video analysis
+## LLMs, RAG and Agents|2027-05-15
+LLM foundations: Tokens and tokenizers; Context window; Pretraining; Instruction tuning; RLHF and preference tuning; Temperature and top-p; Hallucination; Multimodal models
+Prompting and APIs: System prompts; Zero-shot and few-shot; Step-by-step reasoning; Prompt chaining; LLM API calls; Streaming; Structured outputs; Rate limits and retries; Cost and latency; Prompt caching
+Model customization: Open-weight models; LoRA; QLoRA; Dataset preparation; Quantization; Distillation; LLM evaluation
+RAG: Document loading; Fixed and semantic chunking; Embedding models; Similarity metrics; Vector databases; Approximate nearest neighbour search; Metadata filtering; Keyword and hybrid search; Reranking; Query rewriting; Citations and grounding; RAG evaluation
+Agents: Tool calling; Agent loop; Planning; Short-term and long-term memory; Model Context Protocol; Multi-agent systems; Orchestration frameworks; Human approval steps; Agent evaluation
+Safety: Prompt injection; Guardrails; Data privacy; Bias and fairness; Red teaming
+## MLOps and Deployment|2027-05-31
+Reproducibility: Git for ML projects; Project structure; Experiment tracking; MLflow; Data versioning with DVC; Model registry; Configuration management
+Serving: Model serialization; ONNX; FastAPI model API; Batch and real-time inference; Docker images; Docker Compose; Kubernetes basics; GPU serving; Cloud deployment
+Operations: Data pipelines; Workflow orchestration; Feature stores; CI/CD for models; Logging; Latency and throughput monitoring; Data drift; Concept drift; Retraining; Canary releases; LLM tracing and observability
+# Full Stack
+## Web Basics, HTML and CSS|2027-01-20
+How the web works: Client and server; URLs; DNS lookup; HTTP requests and responses; HTTP methods; Status codes; Headers; Cookies; Caching; Browser rendering; Developer tools
+HTML: Document structure; Text elements; Links and images; Lists; Tables; Forms; Input types; Form validation; Semantic tags; Audio and video; iframes; Meta tags; SEO basics; Accessibility and ARIA
+CSS fundamentals: Selectors; Pseudo-classes and pseudo-elements; Cascade and inheritance; Specificity; Box model; Units; Colours and backgrounds; Typography; Display property; Positioning; z-index and stacking
+CSS layout and styling: Flexbox; Grid; Media queries; Mobile-first design; Container queries; CSS variables; Transitions; Transforms; Keyframe animations; Sass basics; Tailwind CSS
+## JavaScript and TypeScript|2027-02-10
+JavaScript basics: var, let and const; Data types; Type coercion; Operators; Conditionals; Loops; Functions; Arrow functions; Arrays; Array methods; Objects; Destructuring; Spread and rest; Template literals; Map and Set
+How JavaScript works: Scope; Hoisting; Closures; this keyword; call, apply and bind; Prototypes; Classes; Execution context and call stack; Event loop; Microtasks and macrotasks
+Browser JavaScript: DOM selection; DOM manipulation; Events; Bubbling and delegation; Form handling; Local and session storage; Fetch API; AbortController; Debounce and throttle
+Async and modules: Callbacks; Promises; async and await; Promise combinators; Error handling; ES modules; CommonJS; Iterators and generators
+TypeScript: Basic types; Type inference; Interfaces; Type aliases; Unions and intersections; Narrowing; Function types; Generics; Utility types; Enums; tsconfig
+## React|2027-03-01
+Core: Virtual DOM; JSX; Components; Props; Children and composition; Conditional rendering; Lists and keys; Events; State; Updating objects and arrays; Controlled and uncontrolled inputs; Lifting state up
+Hooks: useState; useEffect; useRef; useContext; useReducer; useMemo; useCallback; useTransition; Custom hooks; Rules of hooks
+Application features: Client-side routing; Protected routes; Context API; Redux Toolkit; Zustand; Data fetching; TanStack Query; Form libraries; Error boundaries; Suspense and lazy loading; Portals
+Quality and frameworks: Memoization; Profiling; Component testing; Accessibility in React; Vite; Next.js routing; Server and client components; Server-side rendering; Static generation
+## Backend Development|2027-03-31
+FastAPI: Path operations; Path and query parameters; Request bodies; Pydantic models; Response models; Status codes and errors; Dependency injection; Middleware in FastAPI; Async endpoints; Background tasks; File uploads; Routers and project structure; OpenAPI docs
+Node and Express: Node.js runtime; npm; File system module; Streams; Express routing; Express middleware; Error middleware; Environment variables
+API design: REST principles; Resource naming; Versioning; Pagination; Filtering and sorting; Idempotency; Validation; Rate limiting of APIs; Webhooks; WebSockets; Server-sent events; GraphQL; gRPC basics
+Authentication and security: Password hashing; Sessions; JWT; Refresh tokens; OAuth 2.0; Role-based access control; CORS; CSRF; XSS; SQL injection; Secrets management; HTTPS in production; OWASP Top Ten
+## Databases for Apps|2027-04-10
+PostgreSQL: Setup and connection; Data types; Schema design; Relationships; Constraints; Joins in practice; Transactions in apps; Indexes; EXPLAIN plans; Backups
+Data access: ORM concepts; SQLAlchemy; Prisma; Migrations; N+1 query problem; Connection pooling
+Other stores: MongoDB documents; MongoDB aggregation; Redis data types; Caching strategies; Object storage; Full-text search
+## Tools, Testing and DevOps|2027-04-30
+Git and GitHub: init, add and commit; Branches; Merge; Rebase; Resolving conflicts; Stash; Reset and revert; Pull requests; Code review
+Command line: Linux file commands; Permissions; Processes; Networking commands; Shell scripts; SSH; Package managers
+Testing: Unit tests; Mocking; Integration tests; API testing; End-to-end tests with Playwright; Test coverage; Linting and formatting
+DevOps: Dockerfiles; Volumes and networks; Docker Compose; GitHub Actions; Reverse proxy with Nginx; Domains and DNS records; TLS certificates; Cloud hosting; Serverless; Logging and monitoring; Infrastructure as code
+## System Design|2027-05-15
+Basics: Functional and non-functional requirements; Capacity estimation; Latency and throughput; Availability and reliability; Vertical and horizontal scaling; Consistency models
+Building blocks: Load balancers; API gateway; CDN; Caching layers; Cache invalidation; Database replication; Partitioning and sharding; Consistent hashing; Message queues; Publish-subscribe; Blob storage
+Architecture and resilience: Monolith; Microservices; Event-driven architecture; Retries and timeouts; Circuit breaker; Rate limiter design; Distributed transactions; Consensus basics; Observability
+Practice designs: URL shortener; Chat application; News feed; File storage service; Notification system; Video streaming service
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const GROUPS=[];
+for(const line of $("syllabus").textContent.trim().split("\n")){
+  if(line.startsWith("## ")){const [name,due]=line.slice(3).split("|");GROUPS.at(-1).subjects.push({name,due,id:name.toLowerCase().replace(/[^a-z0-9]+/g,"-"),topics:[]})}
+  else if(line.startsWith("# ")) GROUPS.push({name:line.slice(2),subjects:[]});
+  else{const i=line.indexOf(":");GROUPS.at(-1).subjects.at(-1).topics.push({name:line.slice(0,i),subs:line.slice(i+1).split(";").map(x=>x.trim())})}
+}
+const STORAGE_KEY="skill-tracker-progress-v1";
+let saved={}, group=GROUPS[0].name, drafts={};
+try { saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")||{}; }
+catch { saved={}; }
+const open=new Set();
+const state=id=>saved[id]||{done:{},extra:[]};
+function topics(s){
+  const extra=state(s.id).extra||[];
+  return extra.length?[...s.topics,{name:"My topics",subs:extra}]:s.topics;
+}
+const keys=s=>topics(s).flatMap(t=>t.subs.map(x=>t.name+"|"+x));
+const count=list=>list.reduce((a,s)=>{const d=state(s.id).done||{},k=keys(s);a[0]+=k.filter(x=>d[x]).length;a[1]+=k.length;return a},[0,0]);
+const pct=([d,n])=>n?Math.floor(d*100/n):0;
+const label=c=>`${pct(c)}% (${c[0]}/${c[1]})`;
+
+// Save locally so this works as a normal standalone HTML app.
+function save(id,change){
+  const next=JSON.parse(JSON.stringify(state(id)));
+  change(next);
+  saved[id]=next;
+  try {
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(saved));
+    $("msg").textContent="Saved on this device.";
+  } catch {
+    $("msg").textContent="Could not save. Browser storage may be full or disabled.";
+  }
+  render();
+}
+function tick(id,list,on){
+  const t=iso(new Date());
+  save(id,n=>{n.done=n.done||{};for(const k of list){if(on)n.done[k]=n.done[k]||t;else delete n.done[k]}});
+}
+function box(id,list,text,done){
+  const l=el("label"),c=el("input");c.type="checkbox";c.id=id+"|"+text+"|"+list[0];
+  const n=list.filter(k=>done[k]).length;
+  c.checked=n===list.length;c.indeterminate=n>0&&n<list.length;
+  c.onchange=()=>tick(id,list,c.checked);
+  l.append(c,el("span",null,text));return l;
+}
+function fold(key,title,meta){
+  const d=el("details"),s=el("summary",null,title);s.id="s:"+key;
+  s.append(el("span","meta",meta));d.append(s);d.open=open.has(key);
+  d.ontoggle=()=>d.open?open.add(key):open.delete(key);
+  return d;
+}
+function subject(s){
+  const st=state(s.id),done=st.done||{},c=count([s]),due=st.due||s.due,t=iso(new Date());
+  const left=Math.round((new Date(due+"T00:00")-new Date(t+"T00:00"))/864e5);
+  const d=fold(s.id,s.name,label(c));d.className="subj";
+  const bar=el("progress");bar.max=c[1];bar.value=c[0];bar.setAttribute("aria-label",s.name+" completion");
+  d.querySelector("summary").append(bar);
+  const line=el("div","line"),date=el("input");date.type="date";date.value=due;date.id="due:"+s.id;
+  date.setAttribute("aria-label",s.name+" deadline");
+  date.onchange=()=>date.value&&save(s.id,n=>n.due=date.value);
+  const status=c[0]===c[1]?"Completed":left<0?`${-left} day(s) overdue`:left===0?"Due today":`${left} day(s) left`;
+  line.append(el("span","meta","Deadline"),date,el("span",c[0]<c[1]&&left<0?"late":"meta",status));
+  d.append(line);
+  for(const tp of topics(s)){
+    const ks=tp.subs.map(x=>tp.name+"|"+x),n=ks.filter(k=>done[k]).length;
+    const f=fold(s.id+"/"+tp.name,tp.name,label([n,ks.length]));f.className="topic";
+    if(ks.length>1) f.append(box(s.id,ks,"Select all",done));
+    tp.subs.forEach((x,i)=>f.append(box(s.id,[ks[i]],x,done)));
+    d.append(f);
+  }
+  const add=el("form","line"),inp=el("input"),btn=el("button",null,"Add topic");
+  inp.type="text";inp.maxLength=80;inp.id="add:"+s.id;inp.placeholder="Missing a topic?";inp.value=drafts[s.id]||"";
+  inp.setAttribute("aria-label","New topic for "+s.name);
+  inp.oninput=()=>drafts[s.id]=inp.value;
+  add.onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;drafts[s.id]="";
+    save(s.id,n=>{n.extra=n.extra||[];if(!n.extra.includes(v))n.extra.push(v)})};
+  add.append(inp,btn);d.append(add);
+  return d;
+}
+function render(){
+  const focus=document.activeElement?.id;
+  const all=GROUPS.flatMap(g=>g.subjects), days=all.flatMap(s=>Object.values(state(s.id).done||{}));
+  const t=iso(new Date()),set=new Set(days),d=new Date();
+  if(!set.has(t)) d.setDate(d.getDate()-1);
+  let streak=0;while(set.has(iso(d))){streak++;d.setDate(d.getDate()-1)}
+  $("today").textContent=`Overall ${label(count(all))} · Completed today: ${days.filter(x=>x===t).length} · Streak: ${streak} day(s)`;
+  if($("msg").textContent==="Import failed. Choose a valid Skill Tracker JSON export.") $("msg").textContent="";
+  $("tabs").replaceChildren(...GROUPS.map(g=>{const b=el("button",null,`${g.name} ${pct(count(g.subjects))}%`);b.id="tab:"+g.name;
+    b.setAttribute("aria-pressed",g.name===group);b.onclick=()=>{group=g.name;render()};return b}));
+  $("list").replaceChildren(...GROUPS.find(g=>g.name===group).subjects.map(subject));
+  if(focus) $(focus)?.focus({preventScroll:true});
+}
+const keep=d=>{if(!d)return;group=d.group||group;(d.open||[]).forEach(k=>open.add(k));drafts=d.drafts||{};render()};
+window.claude?.hot?.snapshot(()=>({group,open:[...open],drafts}));
+window.claude?.hot?.ready?window.claude.hot.ready(keep):keep(window.claude?.hot?.data);
+
+$("exportData").onclick=()=>{
+  const blob=new Blob([JSON.stringify(saved,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="skill-tracker-progress.json";a.click();
+  URL.revokeObjectURL(url);
+};
+$("importButton").onclick=()=>$("importFile").click();
+$("importFile").onchange=async e=>{
+  const file=e.target.files?.[0]; if(!file)return;
+  try {
+    const data=JSON.parse(await file.text());
+    if(!data||typeof data!=="object"||Array.isArray(data)) throw new Error("Invalid data");
+    saved=data; localStorage.setItem(STORAGE_KEY,JSON.stringify(saved));
+    $("msg").textContent="Progress imported successfully."; render();
+  } catch {
+    $("msg").textContent="Import failed. Choose a valid Skill Tracker JSON export.";
+  }
+  e.target.value="";
+};
+// Load saved progress immediately in this browser.
+render();
+window.addEventListener("storage", event => {
+  if(event.key===STORAGE_KEY){
+    try { saved=JSON.parse(event.newValue||"{}")||{}; render(); } catch {}
+  }
+});
+</script>
+</body>
+</html>
